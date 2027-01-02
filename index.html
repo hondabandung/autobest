@@ -121,6 +121,25 @@ main>*{grid-column:1/-1;min-width:0}
 footer{text-align:center}
 .bar{left:50%;right:auto;transform:translateX(-50%);width:480px;bottom:12px;border-radius:14px}
 }
+.alamat{text-align:center;font-size:14px;color:var(--mut);margin:0 12px 12px}
+.lokasi{margin:24px 12px 0;padding:16px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.lokasi>h2{margin:0 0 8px;text-align:center;font-size:19px}
+.lokasi>#map{width:100%;margin:0}
+.lokasi>.btn{display:block;margin:12px auto 0;max-width:320px;text-align:center}
+.card{position:relative}
+.label{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;white-space:nowrap;z-index:2;pointer-events:none}
+.label svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#u0 .label{background:#e3f3e8;color:#1f6b40}
+#u1 .label{background:#e4eefb;color:#23548f}
+#u2 .label{background:#fbeede;color:#8a5214}
+#u3 .label{background:#efe8fb;color:#573a94}
+#u4 .label{background:#def3f2;color:#14655f}
+#u5 .label{background:#f6ece4;color:#7a4a2b}
+#u6 .label{background:#fbe7e7;color:#93302f}
+#u7 .label{background:#e9ebf6;color:#333d7a}
+#u8 .label{background:#eef0f2;color:#3a434d}
+.label{top:6px;right:6px;gap:3px;padding:2px 7px;font-size:9.5px}
+.label svg{width:11px;height:11px}
 </style>
 </head>
 <body>
@@ -155,12 +174,13 @@ footer{text-align:center}
 <a href="https://tiktok.com/@fanatikhonda" target="_blank" rel="noopener" aria-label="TikTok"><img src="https://i.ibb.co.com/LXVRNyNS/20261231-172823.jpg" alt="20261231 172823" border="0"></a>
 </div><small class="follow">Follow Me Now!</small></div></div>
 <h2 style="color:#000">Delivery Testimoni</h2><div class="slides" id="testi"></div><div class="dots" id="tdots"></div>
-<h2 style="color:#000">Lokasi Dealer</h2>
+<div class="lokasi"><h2 style="color:#000">Lokasi Dealer</h2>
+<p class="alamat">Honda Autobest, Sales, Service, Spare Parts, Body &amp; Paint.<br>Jl. Soekarno Hatta No. 517, Bandung 40265</p>
 <div id="map"><div><h3>Honda Autobest</h3>Jl. Soekarno Hatta No. 517, Bandung 40265</div></div>
-<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Honda+Autobest+Jl.+Soekarno+Hatta+No.517+Bandung">Buka di Google Maps</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Honda+Autobest+Jl.+Soekarno+Hatta+No.517+Bandung">Buka di Google Maps</a></div>
 </section>
 </main>
-<footer>Honda Autobest, Sales, Service, Spare Parts, Body &amp; Paint.<br>Jl. Soekarno Hatta No. 517, Bandung 40265<br><br><b style="font-size:11px"><i>website design by Guruh Erlangga @2022</i></b></footer>
+<footer><b style="font-size:11px"><i>website design by Guruh Erlangga @2022</i></b></footer>
 <!-- GANTI ICON BAR BAWAH: ganti bagian <svg> sampai </svg> dengan gambar, contoh: <img src="home.png" alt=""> (pakai icon warna putih) -->
 <div class="bar" role="navigation" aria-label="Menu bawah">
 <a href="#slides"><svg viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg>Home</a>
@@ -239,6 +259,9 @@ const S=$("slides"),D=[...$("dots").children],go=i=>S.scrollTo({left:i*S.clientW
 D.forEach((d,i)=>d.onclick=()=>go(i));S.onscroll=mark;mark();
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>go((cur()+1)%4),4500);
 $("grid").innerHTML=U.map((u,i)=>`<article class="card" id="u${i}"><div class="ph">${FOTO.unit[i]?img(FOTO.unit[i],u.n):`GANTI UNIT ${i+1}<br>${u.n}`}</div><h3>${u.n}</h3><small>${u.m}</small><select aria-label="Tipe ${u.n}">${opts(u)}</select><div class="price">${rp(u.v[0][1])}</div><a class="btn" target="_blank" rel="noopener">Tanya Guruh</a></article>`).join("");
+/* ===== LABEL DI SUDUT KARTU (urutan sama dengan daftar mobil) ===== */
+const LABEL=[["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3\" /><path d=\"M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14\" /><path d=\"M3 20l12 0\" /><path d=\"M18 7v1a1 1 0 0 0 1 1h1\" /><path d=\"M4 11l10 0\" /></svg>", "Irit BBM"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M4 19l4 -14\" /><path d=\"M16 5l4 14\" /><path d=\"M12 8v-2\" /><path d=\"M12 13v-2\" /><path d=\"M12 18v-2\" /></svg>", "SUV Kompak"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /><path d=\"M3 19a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /><path d=\"M18 15.15a4 4 0 0 1 3 3.85a2 2 0 0 1 -2 2h-1\" /></svg>", "7 Penumpang"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" /></svg>", "Stylish"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" /></svg>", "Listrik"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2\" /><path d=\"M5 11v-5a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5\" /><path d=\"M6 19v2\" /><path d=\"M18 19v2\" /></svg>", "Keluarga"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M13.41 10.59l2.59 -2.59\" /><path d=\"M7 12a5 5 0 0 1 5 -5\" /></svg>", "Sporty"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M6 5h12l3 5l-8.5 9.5a.7 .7 0 0 1 -1 0l-8.5 -9.5l3 -5\" /><path d=\"M10 12l-2 -2.2l.6 -1\" /></svg>", "Premium"], ["<svg viewBox=\"0 0 24 24\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9\" /><path d=\"M5 21v-7\" /></svg>", "Coupe Sport"]];
+LABEL.forEach(([ik,t],i)=>{const c=$("u"+i);if(!c)return;const l=document.createElement("span");l.className="label";l.innerHTML=ik+t;c.append(l)});
 U.forEach((u,i)=>{const c=$("u"+i),s=c.querySelector("select"),a=c.querySelector("a.btn");
 const up=()=>{const[v,h]=u.v[s.value];c.querySelector(".price").textContent=rp(h);a.href="https://wa.me/6281313093110?text="+encodeURIComponent(`Halo Pak Guruh, saya ingin tanya ${u.n} ${v} (${rp(h)}).`)};
 s.onchange=up;up()});
